@@ -21,12 +21,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from auth_eda import convert, eda, features, models, report, separability, validate  # noqa: E402
-from auth_eda.config import DEFAULT_INPUT, DEFAULT_OUTPUT, SEED, Paths  # noqa: E402
+from auth_eda import convert, eda, features, models, report, separability, validate 
+from auth_eda.config import DEFAULT_INPUT, DEFAULT_OUTPUT, SEED, Paths  
 
 
 def _versions() -> dict:
-    import matplotlib, pandas, scipy, sklearn  # noqa: E401
+    import matplotlib, pandas, scipy, sklearn  
     return {"python": platform.python_version(), "numpy": np.__version__, "pandas": pandas.__version__,
             "scipy": scipy.__version__, "scikit-learn": sklearn.__version__, "matplotlib": matplotlib.__version__}
 
@@ -50,7 +50,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=DEFAULT_OUTPUT)
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  
 
     random.seed(SEED)
     np.random.seed(SEED)
