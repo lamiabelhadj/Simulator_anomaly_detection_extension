@@ -15,7 +15,6 @@ PIPELINE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT = PIPELINE_DIR.parent / "scientific-candidate.json"
 DEFAULT_OUTPUT = PIPELINE_DIR / "outputs"
 
-# Fixed order used in every table and figure so colors/rows never move.
 ROLE_ORDER = [
     "ordinary_normal",
     "hard_negative:small_positive_causal_margin",

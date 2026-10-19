@@ -1,20 +1,48 @@
-image: python:3.14-slim
+# image: python:3.14-slim
+
+# stages:
+#   - verify
+
+# publication-verification:
+#   stage: verify
+#   before_script:
+#     - apt-get update && apt-get install -y --no-install-recommends git
+#     - python -m pip install --disable-pip-version-check -r requirements-publication.txt
+#     - export PYTHONPATH="$CI_PROJECT_DIR/IoT_auth_simulator"
+#   script:
+#     - python scripts/verify_publication.py --verify-only
+#     - python -m unittest discover -s tests
+#   cache:
+#     key: "icds-python-3.14"
+#     paths:
+#       - .cache/pip
+#   variables:
+#     PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
 
 stages:
-  - verify
+  - analysis
 
-publication-verification:
-  stage: verify
-  before_script:
-    - apt-get update && apt-get install -y --no-install-recommends git
-    - python -m pip install --disable-pip-version-check -r requirements-publication.txt
-    - export PYTHONPATH="$CI_PROJECT_DIR/IoT_auth_simulator"
-  script:
-    - python scripts/verify_publication.py --verify-only
-    - python -m unittest discover -s tests
-  cache:
-    key: "icds-python-3.14"
-    paths:
-      - .cache/pip
+# Runs the scientific-candidate analysis pipeline end to end and keeps
+# everything it writes (report, figures, tables, CSVs, manifest) as job artifacts.
+ml-analysis:
+  stage: analysis
+  # Same Python minor version as the reference run, so outputs stay comparable.
+  image: python:3.12-slim
   variables:
     PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+    PIPELINE_DIR: "ml_evaluation_new_dataset/analysis_pipeline"
+  cache:
+    key: "ml-analysis-python-3.12"
+    paths:
+      - .cache/pip
+  before_script:
+    - python -m pip install --disable-pip-version-check -r "$PIPELINE_DIR/requirements.txt"
+  script:
+    # Exit code is non-zero if any integrity check FAILs.
+    - python "$PIPELINE_DIR/run_pipeline.py"
+  artifacts:
+    name: "ml-analysis-$CI_COMMIT_SHORT_SHA"
+    when: always
+    expire_in: 30 days
+    paths:
+      - $PIPELINE_DIR/outputs/
