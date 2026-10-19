@@ -31,6 +31,10 @@ ml-analysis:
   variables:
     PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
     PIPELINE_DIR: "ml_evaluation_new_dataset/analysis_pipeline"
+  # Only run when something in the ML evaluation folder (dataset or pipeline) changed.
+  rules:
+    - changes:
+        - ml_evaluation_new_dataset/**/*
   cache:
     key: "ml-analysis-python-3.12"
     paths:
