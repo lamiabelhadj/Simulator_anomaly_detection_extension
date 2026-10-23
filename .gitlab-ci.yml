@@ -24,7 +24,7 @@ stages:
 
 # Runs the scientific-candidate analysis pipeline end to end and keeps
 # everything it writes (report, figures, tables, CSVs, manifest) as job artifacts.
-ml-analysis:
+ml-analysis:  
   stage: analysis
   # Same Python minor version as the reference run, so outputs stay comparable.
   image: python:3.12-slim
