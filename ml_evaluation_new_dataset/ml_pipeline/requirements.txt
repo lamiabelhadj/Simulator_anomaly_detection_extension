@@ -1,0 +1,7 @@
+# Same versions as the frozen ICDS Phase 4 run (requirements-publication.txt).
+# Other versions work too; Random-Forest votes may then differ at the threshold
+# (reported as "borderline" differences, not failures).
+numpy==2.5.1
+pandas==3.0.3
+scikit-learn==1.9.0
+matplotlib==3.11.0

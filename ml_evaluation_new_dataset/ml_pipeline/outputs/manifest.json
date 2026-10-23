@@ -1,0 +1,39 @@
+{
+  "input": {
+    "path": "scientific-candidate.json",
+    "sha256": "fa22706b090bedf9b944deee8cc02f7df1bb186661c1cb428d6af82705f08bce"
+  },
+  "splits": {
+    "path": "icds_experiment_manifest_v1.json",
+    "sha256": "f7b851266e720a25db45e5430cf7b09aa501fd84fb7a057aad2779d6d1d8aa64"
+  },
+  "frozen_check": {
+    "result": "PASS",
+    "real_mismatches": 0,
+    "borderline_mismatches": 2,
+    "max_mismatches_allowed": 0
+  },
+  "environment": {
+    "python": "3.12.2",
+    "numpy": "2.2.4",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.7"
+  },
+  "outputs": {
+    "figures/01_f1_by_condition.png": "44c5ef03776cc86ef2e3d4d76bed4c310c8e5ccfd5d30ff757fa4125e447c87b",
+    "figures/02_flag_rate_by_role.png": "04dd6710a4812f7a569788df1faee2ede86b45b517d5a5d19f21d59c04fe432d",
+    "figures/03_timing_margin.png": "a711a33c58327209adb2963aa501cdf7950e87dd5bba168fd331b8642abc6c14",
+    "predictions.csv": "d7560032c5e17749b0e4b16c2e2cc5bcb8a22d056002fd72205432caf042b00b",
+    "report.md": "6b172eb64bff85c557cfd80856908b324394224f55f6eeb9968d2011bce78a14",
+    "tables/feature_importance.csv": "9972d91240d468c2b18216758367781d525f2cfeae4ec4a20c7fb44934032ade",
+    "tables/flag_rate_by_role.csv": "efbe340954eb27ca28bc7fb4f75c23a7933edf4c7e49db267db2586071e4152b",
+    "tables/frozen_comparison.csv": "eb9f9b86a53fbfd1f3d7fdb79dad54313ac077089094c237f75965fd859266a5",
+    "tables/frozen_mismatches.csv": "80fd350eeac3de544d02eb50848fd4bf5f57e18bd346331a1a1f7611f7d954c3",
+    "tables/metrics_per_run.csv": "5a7057403a8a649106e452e94f48265e8de9810b24cd92253e5f0b745284d0a9",
+    "tables/metrics_summary.csv": "3916d1b2950cc8898d0dc2597ed3f9d7ebbd52ea4fca50497be8b41cace5c54f",
+    "tables/split_composition.csv": "29237e2365b2cfdd61288176866ead8b21c3f5ee6c7874f05a98b33b913e5092",
+    "tables/tree_rules.csv": "24bdb045784406f1a904eb418d8805c36e7dbabd0e70f6e3f863c59ea57de13a",
+    "tables/tree_rules.txt": "ff38e052712ec8dfeca529e2a34fe4599b33472e26ae06bff39d7f7321f57739"
+  }
+}

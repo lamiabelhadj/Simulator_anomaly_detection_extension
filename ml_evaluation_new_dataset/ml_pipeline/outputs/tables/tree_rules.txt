@@ -1,0 +1,50 @@
+=== Decision tree, condition C0, repetition 1 ===
+|--- semantic_timing_min_signed_causal_margin <= 0.0587
+|   |--- class: 1
+|--- semantic_timing_min_signed_causal_margin >  0.0587
+|   |--- semantic_nonce_cross_attempt_value_count <= 0.5000
+|   |   |--- class: 0
+|   |--- semantic_nonce_cross_attempt_value_count >  0.5000
+|   |   |--- class: 1
+
+=== Decision tree, condition C1, repetition 1 ===
+|--- observed_inter_event_delay_min <= 0.0009
+|   |--- semantic_timing_min_signed_causal_margin <= 0.2059
+|   |   |--- observed_inter_event_delay_population_stddev <= 43.3619
+|   |   |   |--- class: 1
+|   |   |--- observed_inter_event_delay_population_stddev >  43.3619
+|   |   |   |--- event_type_response_sent_frequency <= 0.0938
+|   |   |   |   |--- class: 0
+|   |   |   |--- event_type_response_sent_frequency >  0.0938
+|   |   |   |   |--- class: 1
+|   |--- semantic_timing_min_signed_causal_margin >  0.2059
+|   |   |--- class: 0
+|--- observed_inter_event_delay_min >  0.0009
+|   |--- semantic_nonce_max_attempt_sharing_count <= 1.5000
+|   |   |--- class: 0
+|   |--- semantic_nonce_max_attempt_sharing_count >  1.5000
+|   |   |--- class: 1
+
+=== Decision tree, condition C2, repetition 1 ===
+|--- observed_inter_event_delay_min <= 0.0009
+|   |--- event_type_session_closed_frequency <= 0.0408
+|   |   |--- event_type_authentication_success_frequency <= 0.0536
+|   |   |   |--- observed_inter_event_delay_population_stddev <= 0.7369
+|   |   |   |   |--- class: 1
+|   |   |   |--- observed_inter_event_delay_population_stddev >  0.7369
+|   |   |   |   |--- class: 0
+|   |   |--- event_type_authentication_success_frequency >  0.0536
+|   |   |   |--- class: 1
+|   |--- event_type_session_closed_frequency >  0.0408
+|   |   |--- event_type_authentication_request_frequency <= 0.0477
+|   |   |   |--- nonce_repeated_value_count <= 1.5000
+|   |   |   |   |--- class: 1
+|   |   |   |--- nonce_repeated_value_count >  1.5000
+|   |   |   |   |--- class: 0
+|   |   |--- event_type_authentication_request_frequency >  0.0477
+|   |   |   |--- class: 1
+|--- observed_inter_event_delay_min >  0.0009
+|   |--- nonce_max_multiplicity <= 4.5000
+|   |   |--- class: 0
+|   |--- nonce_max_multiplicity >  4.5000
+|   |   |--- class: 1
