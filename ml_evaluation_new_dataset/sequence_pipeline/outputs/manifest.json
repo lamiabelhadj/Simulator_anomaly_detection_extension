@@ -1,0 +1,38 @@
+{
+  "input": {
+    "path": "scientific-candidate.json",
+    "sha256": "fa22706b090bedf9b944deee8cc02f7df1bb186661c1cb428d6af82705f08bce"
+  },
+  "splits": {
+    "path": "icds_experiment_manifest_v1.json",
+    "sha256": "f7b851266e720a25db45e5430cf7b09aa501fd84fb7a057aad2779d6d1d8aa64"
+  },
+  "baselines": {
+    "path": "metrics_summary.csv",
+    "sha256": "3916d1b2950cc8898d0dc2597ed3f9d7ebbd52ea4fca50497be8b41cace5c54f"
+  },
+  "environment": {
+    "python": "3.12.2",
+    "numpy": "2.2.4",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.7.2",
+    "torch": "2.14.1+cpu",
+    "matplotlib": "3.10.7"
+  },
+  "outputs": {
+    "figures/01_f1_by_condition.png": "652378911bac295c393684c139accfd50ae4c274dea07c8c105faab1b0ef8740",
+    "figures/02_flag_rate_by_role.png": "51bfae2c77af055a44978930bf0d225930736e5a38aa905240106df00bb22b61",
+    "figures/03_saliency_C1.png": "4ccd30a5fb4d8745cf9ebe68894867299276ffb747d53dee1f2c25ca48ea9350",
+    "predictions.csv": "a607603d05222d3f180906e799a75d124e5cfe46b5d1a051824b23fb87b39a3f",
+    "report.md": "5037fe95d27ca3029bd6b93e547d9622a1369aea07503a9d4847d37856517b67",
+    "tables/comparison_with_baselines.csv": "8bd3d215c3b5e8ed9eae5e643c9d421c33f6b9fb5507378c8441a6ec74a660cb",
+    "tables/flag_rate_by_role.csv": "4ee5217b31263d6664f04b5fca29e6c2462b38a2711dc4375868d36a482a46b5",
+    "tables/mechanism_hit_rate.csv": "177b6723cdc17c6788b7947e30051b0483ec801b30984ce01f37d0d293b1de6f",
+    "tables/metrics_per_run.csv": "aa0dcb6c65bde81b26752e081e4cf95aeb04cea483a926a2b09e4a654a3d7178",
+    "tables/metrics_summary.csv": "29a1f1bcba1110c6d14cea94f614ee7f1af7ccc8ab6f7ccce5c8bb7dd0c00170",
+    "tables/relation_bias.csv": "8b6080f13e13676cd96d40d1537ed0ea16fbea1a04d21e56fe5e40a9f282d00c",
+    "tables/saliency_by_event_type.csv": "cf61bb33d62ef8892fe89e6f2ff6f5054df0be259dd550353da6fe4938a223ea",
+    "tables/split_composition.csv": "f514372ba1a641624f3e3993ba29d718737fb1ea7f716d394652b7e9d0717e57",
+    "tables/training_history.csv": "e484ef5ba92b93f28ea0befdbb7cabca794c175738bea8688e082f09b89b2e12"
+  }
+}

@@ -1,0 +1,7 @@
+# CPU-only PyTorch is enough (models have 6k–20k parameters):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.4
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+matplotlib>=3.9
