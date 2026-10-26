@@ -25,7 +25,7 @@ python run_pipeline.py                 # → outputs/ (≈5 min, mostly cross-va
 python verify_reproducibility.py       # runs twice, compares sha256 of every output
 ```
 
-Environment of this run: python 3.12.2, numpy 2.4.6, pandas 3.0.3, scipy 1.17.1, scikit-learn 1.8.0, matplotlib 3.10.9. Every random step (CV shuffling, forests, permutation importance, mutual information, plot jitter) is seeded from `SEED = 20261005`. PNGs are written without timestamps. `outputs/manifest.json` records the sha256 of the input and of every output file.
+Environment of this run: python 3.11.5, numpy 1.24.4, pandas 2.2.3, scipy 1.15.2, scikit-learn 1.5.2, matplotlib 3.8.3. Every random step (CV shuffling, forests, permutation importance, mutual information, plot jitter) is seeded from `SEED = 20261005`. PNGs are written without timestamps. `outputs/manifest.json` records the sha256 of the input and of every output file.
 
 ## 2. From JSON to CSV: the data model
 
@@ -233,20 +233,20 @@ This is a fingerprint of *the transformation*, not of *the anomaly*. Because the
 
 **Worked example:** a HN small +margin session next to a ANOM timestamp session (handshake events only; nonce and token truncated to 8/6 hex characters):
 
-*HN small +margin* (`S095`)
+*HN small +margin* (`S301`)
 
 | # | event | delay (s) | handshake | nonce |
 |---|---|---|---|---|
 | 0 | authentication_request | 0.000000 | 0 |  |
-| 1 | challenge_sent | 0.078332 | 1 | eaf402a2 |
-| 2 | nonce_received | 0.187490 | 1 | eaf402a2 |
-| 3 | response_sent | **0.003418** | 1 | eaf402a2 |
-| 4 | authentication_failure | 0.346526 | 1 |  |
-| 5 | retry | 1.887232 | 1 |  |
-| 6 | challenge_sent | 0.092310 | 2 | dd3b4f2f |
-| 7 | nonce_received | 0.172536 | 2 | dd3b4f2f |
-| 8 | response_sent | 0.408185 | 2 | dd3b4f2f |
-| 9 | authentication_success | 0.057552 | 2 |  |
+| 1 | challenge_sent | 0.063959 | 1 | 1e00688c |
+| 2 | nonce_received | 0.186713 | 1 | 1e00688c |
+| 3 | response_sent | **0.005014** | 1 | 1e00688c |
+| 4 | authentication_failure | 0.215203 | 1 |  |
+| 5 | retry | 2.571055 | 1 |  |
+| 6 | challenge_sent | 0.090245 | 2 | aed7cbed |
+| 7 | nonce_received | 0.159304 | 2 | aed7cbed |
+| 8 | response_sent | 0.267522 | 2 | aed7cbed |
+| 9 | authentication_success | 0.073913 | 2 |  |
 
 *ANOM timestamp* (`S073`)
 
@@ -275,35 +275,35 @@ Inside one handshake, a nonce always appears exactly 3 times, in *every* role. N
 
 **Worked example:** a HN fresh nonce x-attempt session next to a ANOM nonce reuse session (handshake events only; nonce and token truncated to 8/6 hex characters):
 
-*HN fresh nonce x-attempt* (`S252`)
+*HN fresh nonce x-attempt* (`S198`)
 
 | # | event | delay (s) | handshake | nonce |
 |---|---|---|---|---|
 | 0 | authentication_request | 0.000000 | 0 |  |
-| 1 | challenge_sent | 0.100729 | 1 | 6ada9f88 |
-| 2 | nonce_received | 0.239523 | 1 | 6ada9f88 |
-| 3 | response_sent | 0.189405 | 1 | 6ada9f88 |
-| 4 | authentication_failure | 0.077494 | 1 |  |
-| 5 | retry | 2.356519 | 1 |  |
-| 6 | challenge_sent | 0.063523 | 2 | da3a2d50 |
-| 7 | nonce_received | 0.100953 | 2 | da3a2d50 |
-| 8 | response_sent | 0.347149 | 2 | da3a2d50 |
-| 9 | authentication_success | 0.096780 | 2 |  |
+| 1 | challenge_sent | 0.064676 | 1 | 03ac7296 |
+| 2 | nonce_received | 0.162785 | 1 | 03ac7296 |
+| 3 | response_sent | 0.195892 | 1 | 03ac7296 |
+| 4 | authentication_failure | 0.074409 | 1 |  |
+| 5 | retry | 2.345419 | 1 |  |
+| 6 | challenge_sent | 0.031336 | 2 | 813c0009 |
+| 7 | nonce_received | 0.327104 | 2 | 813c0009 |
+| 8 | response_sent | 0.349130 | 2 | 813c0009 |
+| 9 | authentication_success | 0.061026 | 2 |  |
 
-*ANOM nonce reuse* (`S284`)
+*ANOM nonce reuse* (`S028`)
 
 | # | event | delay (s) | handshake | nonce |
 |---|---|---|---|---|
 | 0 | authentication_request | 0.000000 | 0 |  |
-| 1 | challenge_sent | 0.040793 | 1 | 240cd0d7 |
-| 2 | nonce_received | 0.172520 | 1 | 240cd0d7 |
-| 3 | response_sent | 0.277490 | 1 | 240cd0d7 |
-| 4 | authentication_success | 0.051016 | 1 |  |
-| 11 | renewal_request | 301.070047 | 1 |  |
-| 12 | challenge_sent | 0.053614 | 2 | 240cd0d7 |
-| 13 | nonce_received | 0.187463 | 2 | 240cd0d7 |
-| 14 | response_sent | 0.262236 | 2 | 240cd0d7 |
-| 15 | authentication_success | 0.061138 | 2 |  |
+| 1 | challenge_sent | 0.083498 | 1 | 0e61fb58 |
+| 2 | nonce_received | 0.196249 | 1 | 0e61fb58 |
+| 3 | response_sent | 0.444189 | 1 | 0e61fb58 |
+| 4 | authentication_success | 0.069696 | 1 |  |
+| 11 | renewal_request | 196.770646 | 1 |  |
+| 12 | challenge_sent | 0.070993 | 2 | 0e61fb58 |
+| 13 | nonce_received | 0.036612 | 2 | 0e61fb58 |
+| 14 | response_sent | 0.160131 | 2 | 0e61fb58 |
+| 15 | authentication_success | 0.044678 | 2 |  |
 
 ## 10. Tokens, resources, topics and devices
 
@@ -360,16 +360,16 @@ Separability is measured as max(AUC, 1−AUC), where 0.5 means no signal and 1 m
 |---|---|---|---|---|---|---|---|
 | delay_min | timing | 0.245 | 0.28 | 0 | 0.428 | 0.254 | 2.89e-12 |
 | response_delay_min | timing | 0.25 | 0.295 | 0 | 0.386 | 0.256 | 6.66e-12 |
-| n_nonces_reused_across_attempts | nonce | 0.75 | 0.75 | 0.5 | 1 | 0.213 | 4.57e-31 |
 | n_negative_delays | timing | 0.75 | 0.75 | 1 | 0.5 | 0.174 | 4.57e-31 |
-| attempts_minus_unique_nonces | nonce | 0.75 | 0.75 | 0.5 | 1 | 0.206 | 4.57e-31 |
 | max_nonce_multiplicity | nonce | 0.75 | 0.75 | 0.5 | 1 | 0.177 | 4.57e-31 |
+| attempts_minus_unique_nonces | nonce | 0.75 | 0.75 | 0.5 | 1 | 0.206 | 4.57e-31 |
+| n_nonces_reused_across_attempts | nonce | 0.75 | 0.75 | 0.5 | 1 | 0.213 | 4.57e-31 |
 | response_sent_delay_mean | timing | 0.347 | 0.394 | 0.376 | 0.473 | 0.112 | 9.07e-05 |
 | n_unique_nonces | nonce | 0.393 | 0.377 | 0.537 | 0.247 | 0.001 | 0.005 |
-| n_attempts | structure | 0.602 | 0.59 | 0.537 | 0.686 | 0 | 0.005 |
-| count_nonce_received | counts | 0.602 | 0.59 | 0.537 | 0.686 | 0.019 | 0.005 |
 | count_challenge_sent | counts | 0.602 | 0.59 | 0.537 | 0.686 | 0.007 | 0.005 |
 | count_response_sent | counts | 0.602 | 0.59 | 0.537 | 0.686 | 0.011 | 0.005 |
+| count_nonce_received | counts | 0.602 | 0.59 | 0.537 | 0.686 | 0.019 | 0.005 |
+| n_attempts | structure | 0.602 | 0.59 | 0.537 | 0.686 | 0 | 0.005 |
 | n_nonce_events | nonce | 0.602 | 0.59 | 0.537 | 0.686 | 0 | 0.005 |
 | authentication_success_delay_mean | timing | 0.588 | 0.543 | 0.477 | 0.525 | 0.053 | 0.044 |
 
@@ -432,9 +432,9 @@ Models: logistic regression (standardised), random forest (300 trees) and a dept
 | all_observable | decision_tree_d3 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 |
 | all_observable | logistic_regression | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 |
 | all_observable | random_forest | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 |
-| context_only | decision_tree_d3 | 0.625 | 0.013 | 0.359 | 0.017 | 0.528 | 0.011 | 0.209 | 0.04 |
-| context_only | logistic_regression | 0.688 | 0.017 | 0.439 | 0.017 | 0.575 | 0.007 | 0.328 | 0.013 |
-| context_only | random_forest | 0.63 | 0.018 | 0.392 | 0.029 | 0.532 | 0.006 | 0.22 | 0.018 |
+| context_only | decision_tree_d3 | 0.62 | 0.021 | 0.378 | 0.026 | 0.536 | 0.011 | 0.229 | 0.057 |
+| context_only | logistic_regression | 0.688 | 0.015 | 0.44 | 0.015 | 0.583 | 0.023 | 0.352 | 0.048 |
+| context_only | random_forest | 0.624 | 0.013 | 0.404 | 0.016 | 0.53 | 0.009 | 0.22 | 0.023 |
 | mechanism_only | decision_tree_d3 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 |
 | mechanism_only | logistic_regression | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 |
 | mechanism_only | random_forest | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 |
@@ -442,7 +442,7 @@ Models: logistic regression (standardised), random forest (300 trees) and a dept
 ![Figure 14 – share of each role flagged as anomalous (out-of-fold).](figures/14_flag_rate_by_role.png)
 
 - **All observable / mechanism only:** perfect, as the rules predicted.
-- **Context only:** best ROC-AUC 0.688. This is the shortcut budget of the dataset, i.e. what a model can learn without ever looking at the anomaly mechanism. With the logistic regression, it flags 33% of timestamp anomalies, but also 23% of the small-margin hard negatives. It flags 12% of nonce-reuse sessions, against 8% of fresh-nonce hard negatives and 7% of ordinary sessions. Its most important features, led by `authentication_success_delay_mean`, `delay_std`, `delay_max`, mostly reflect the transformation side effect described in §8, which the hard negatives share. In short, without the mechanism a model can tell that a session was *transformed*, not that it is *anomalous*. The residual shortcut is small, and the hard negatives are the reason.
+- **Context only:** best ROC-AUC 0.688. This is the shortcut budget of the dataset, i.e. what a model can learn without ever looking at the anomaly mechanism. With the logistic regression, it flags 42% of timestamp anomalies, but also 21% of the small-margin hard negatives. It flags 19% of nonce-reuse sessions, against 8% of fresh-nonce hard negatives and 8% of ordinary sessions. Its most important features, led by `authentication_success_delay_mean`, `delay_std`, `delay_max`, mostly reflect the transformation side effect described in §8, which the hard negatives share. In short, without the mechanism a model can tell that a session was *transformed*, not that it is *anomalous*. The residual shortcut is small, and the hard negatives are the reason.
 
 A depth-3 tree on **all** observable features, fitted on all data, recovers the two invariants as readable rules:
 
@@ -487,14 +487,14 @@ Random-forest permutation importance (context-only set, computed on held-out fol
 
 | feature | mean | std |
 |---|---|---|
-| authentication_success_delay_mean | 0.077 | 0.07 |
-| delay_std | 0.014 | 0.029 |
-| delay_max | 0.009 | 0.023 |
-| challenge_sent_delay_mean | 0.007 | 0.014 |
-| token_issued_delay_mean | 0.004 | 0.011 |
-| count_nonce_received | 0.003 | 0.006 |
-| n_failures | 0.002 | 0.007 |
-| max_retry_count | 0.002 | 0.004 |
+| authentication_success_delay_mean | 0.064 | 0.033 |
+| delay_std | 0.017 | 0.028 |
+| delay_max | 0.014 | 0.021 |
+| token_issued_delay_mean | 0.01 | 0.011 |
+| count_nonce_received | 0.007 | 0.004 |
+| count_challenge_sent | 0.006 | 0.004 |
+| count_response_sent | 0.006 | 0.003 |
+| n_nonce_events | 0.006 | 0.005 |
 
 ## 14. Conclusions and recommendations
 
