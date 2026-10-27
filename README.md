@@ -120,10 +120,19 @@ artifacts/
   icds-ml-phase3/               device-grouped cohort definition
   icds-ml-phase4/               predictions, provenance, metrics, and summaries
   icds-paper-figures/            derived publication figures and tables
-docs/                        public reproducibility/schema/artifact guides
-notebooks/                   executable paper-artifact notebook
+docs/                        public reproducibility/schema/artifact guides,
+                             incl. ml-baselines-explained.md
+ml_evaluation_new_dataset/   automated analysis and ML pipelines on the candidate
+  scientific-candidate.json     copy of the frozen candidate (same sha256)
+  analysis_pipeline/            data analysis: integrity, EDA, separability
+  ml_pipeline/                  LR / DT / RF baselines + frozen Phase 4 check
+  sequence_pipeline/            CNN / GRU / Transformer on raw event logs
+  run_all_pipelines.ipynb       runs all three and shows the results
+notebooks/                   executable paper-artifact notebook and the
+                             step-by-step baseline notebook
 scripts/                     frozen verification and public-snapshot tooling
 tests/                       semantic, generation, dataset, and ML tests
+.gitlab-ci.yml               CI jobs for the three ml_evaluation pipelines
 ```
 
 Historical ML notebooks, legacy generated datasets, internal handover notes,
@@ -178,6 +187,77 @@ replaced by a rerun fingerprint.
 
 See [the reproducibility guide](docs/reproducibility.md) for expected
 fingerprints and detailed commands.
+
+## ML evaluation pipelines
+
+`ml_evaluation_new_dataset/` holds three automated pipelines that analyse the
+frozen candidate and train detectors on it. They only **read** the frozen
+artifacts (candidate, Phase 2 splits, Phase 4 predictions) and never write to
+`artifacts/`. Each one writes `outputs/` with a `report.md`, figures, tables
+and a `manifest.json` (input hashes, library versions, sha256 of every output),
+and is byte-reproducible on the same machine.
+
+| Pipeline | Question | Models / content | Python | Time |
+|---|---|---|---|---|
+| [`analysis_pipeline/`](ml_evaluation_new_dataset/analysis_pipeline/README.md) | What is in the dataset, is it consistent, how separable are the classes? | JSON → tidy CSVs, 26 integrity checks, EDA, leakage audit, device-grouped CV baselines | 3.12 | ~2–5 min |
+| [`ml_pipeline/`](ml_evaluation_new_dataset/ml_pipeline/README.md) | How do the frozen ICDS baselines behave per trace type? | LR / DT / RF on the 90 O03 features, 5 repetitions × C0/C1/C2 = 45 runs; every prediction checked against the frozen Phase 4 predictions | 3.14 (frozen versions) | ~15 s |
+| [`sequence_pipeline/`](ml_evaluation_new_dataset/sequence_pipeline/README.md) | Can neural models find the anomalies from the **raw event log**, without engineered features? | dilated 1D-CNN, bidirectional GRU, relation-aware Transformer (nonce/token/attempt attention bias), same splits, C0/C1 = 30 runs; gradient saliency | 3.12 + CPU torch | ~5 min |
+
+Run them from the repository root (each folder has its own `requirements.txt`):
+
+```bash
+python ml_evaluation_new_dataset/analysis_pipeline/run_pipeline.py   # exit 1 if an integrity check fails
+python ml_evaluation_new_dataset/ml_pipeline/run_pipeline.py         # exit 1 if a prediction differs from Phase 4
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+python ml_evaluation_new_dataset/sequence_pipeline/run_pipeline.py   # reads ml_pipeline results for comparison
+```
+
+`ml_pipeline` imports the frozen models, seeds and feature extractor from
+`IoT_auth_simulator/ml/icds` (it adds that folder to its import path itself);
+the other two need only the candidate JSON and the Phase 2 split manifest. Run `ml_pipeline` before
+`sequence_pipeline` so its comparison table exists.
+
+**All in one notebook.** [`run_all_pipelines.ipynb`](ml_evaluation_new_dataset/run_all_pipelines.ipynb)
+runs the three pipelines in order (each as its own process, so outputs equal
+a command-line run) and shows their key findings, scores, per-trace-type flag
+rates, figures, a side-by-side comparison of all six models and a run-status
+table. `RUN = {...}` in its setup cell skips a pipeline and shows its existing
+outputs; `PYTHON` (or the `PIPELINE_PYTHON` environment variable) selects the
+interpreter that runs the pipelines when the kernel lacks their packages.
+
+**Main results** (median F1 over 5 repetitions on the same test traces):
+
+| Input | Model | C0 | C1 (with hard negatives) | C2 (no rule features) |
+|---|---|---|---|---|
+| O03 features | LR / DT / RF | 0.787 / 0.800 / 0.842 | 0.814 / 1.000 / 0.980 | 0.750 / 1.000 / 0.880 |
+| raw sequence | CNN / GRU / Transformer | 0.873 / 0.828 / 0.821 | 1.000 / 0.960 / 0.923 | — |
+
+The labels are a deterministic function of two observable signatures (negative
+`nonce_received → response_sent` delay; nonce shared across handshakes). All
+models detect the anomalies; the errors are false alarms on the near-boundary
+Timing hard negatives, which training with hard negatives (C1) largely removes.
+The CNN reaches the decision tree's score from raw events alone. Model
+behaviour is explained in [`docs/ml-baselines-explained.md`](docs/ml-baselines-explained.md)
+and, step by step, in [`notebooks/ml_pipeline_01_baselines.ipynb`](notebooks/ml_pipeline_01_baselines.ipynb).
+
+### Continuous integration
+
+[`.gitlab-ci.yml`](.gitlab-ci.yml) defines one job per pipeline:
+
+| Job | Stage | Image | Starts |
+|---|---|---|---|
+| `ml-analysis` | analysis | python:3.12-slim | immediately |
+| `ml-baselines` | ml | python:3.14-slim | immediately (`needs: []`) |
+| `ml-sequence` | ml | python:3.12-slim, CPU torch | after `ml-baselines`, using its artifacts for the comparison (`*.csv` is git-ignored); also runs if the frozen check fails |
+
+**Triggers.** Every push to `feature/ml-pipeline` runs all three jobs. On
+other branches a job runs only when its inputs change (dataset, its own
+pipeline folder, and for `ml-baselines` the ICDS ML code, Phase 2 splits and
+Phase 4 predictions). Each job keeps its `outputs/` as artifacts for 30 days,
+also when it fails. A job fails when its pipeline exits non-zero: an integrity
+check (analysis), a real Phase 4 prediction difference (baselines) or a crash.
+Sequence-model probabilities can differ slightly across CPUs or torch versions;
+this does not fail the job.
 
 ## Data and manifests
 
